@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Động vật Sách Đỏ — Trang chủ</title>
+  <link rel="stylesheet" href="md4_css3.css">
+</head>
+<body>
+  <!-- Skip link: chỉ xuất hiện khi focus -->
+  <a class="skip-link" href="#maincontent">Chuyển đến nội dung chính</a>
+
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Về trang chủ">
+        <div class="logo" aria-hidden="true">SD</div>
+        <div>
+          <div style="font-weight:700">Sách Đỏ — Động Vật</div>
+          <div style="font-size:0.85rem; opacity:.9">Bảo tồn & Giáo dục</div>
+        </div>
+      </a>
+
+      <nav class="main-nav" role="navigation" aria-label="Chính">
+        <ul>
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="species.html">Loài tiêu biểu</a></li>
+          <li><a href="gallery.html">Bộ sưu tập ảnh</a></li>
+          <li><a href="#resources">Tài nguyên</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="maincontent" class="container" role="main" tabindex="-1">
+    <section class="card hero" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <h1 id="hero-title">Các động vật trong Sách Đỏ — Hành động ngay</h1>
+        <p>Trang này trình bày ví dụ học tập bằng HTML/CSS về các loài có nguy cơ tuyệt chủng. Mỗi trang tuân thủ yêu cầu: skip link chỉ hiển thị khi focus, điều hướng accessible (dùng flex), gallery dùng grid, ảnh dùng box model, hover, nth-child, vv.</p>
+        <p><a href="species.html">Tìm hiểu loài tiêu biểu →</a></p>
+      </div>
+      <div class="hero-img">
+        <figure class="figure">
+          <img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=example" alt="Một con tê giác — minh họa" />
+          <figcaption style="font-size:.85rem; color:var(--muted)">Ảnh minh họa: tê giác.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="about-title">
+      <h2 id="about-title">Mục tiêu bài tập</h2>
+      <ul>
+        <li>Thực hành layout với <strong>flex</strong> và <strong>grid</strong>.</li>
+        <li>Thiết kế điều hướng accessible và skip-link.</li>
+        <li>Sử dụng box model cho ảnh (border, padding, border-radius).</li>
+        <li>Kiểm tra bằng W3C validator và Wave.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="resources" aria-labelledby="res-title">
+      <h2 id="res-title">Tài nguyên</h2>
+      <p>Validate HTML: <a href="https://validator.w3.org/" target="_blank" rel="noopener">W3C Markup Validator</a>. Kiểm tra accessibility: <a href="https://wave.webaim.org/" target="_blank" rel="noopener">WAVE</a>.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    &copy; 2025 — Bài tập HTML/CSS — Động vật Sách Đỏ
+  </footer>
+</body>
+</html>

@@ -1,0 +1,212 @@
+/* styles.css
+   Dùng chung cho tất cả 3 trang.
+   - Thay đổi màu/ảnh theo ý bạn.
+   - Đảm bảo file này được link đúng trong <head>.
+*/
+
+:root{
+  --accent: #2a6f97;
+  --accent-dark: #1f4f6a;
+  --bg: #f7fbfc;
+  --text: #0b2236;
+  --muted: #586e75;
+  --card: #ffffff;
+}
+
+/* Reset nhẹ */
+*{box-sizing: border-box;}
+html,body{height:100%;}
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* SKIP LINK: ẩn bằng position, hiển thị khi :focus */
+.skip-link{
+  position: absolute; /* sử dụng position */
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  background: var(--accent);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  z-index: 2000;
+  text-decoration: none;
+}
+
+/* Khi được focus, đưa vào vùng nhìn thấy */
+.skip-link:focus{
+  left: 16px;
+  top: 16px;
+  width: auto;
+  height: auto;
+  clip: auto;
+  box-shadow: 0 6px 20px rgba(10,10,10,0.15);
+}
+
+/* Header & nav: dùng flex */
+.site-header{
+  background: linear-gradient(90deg,var(--accent),var(--accent-dark));
+  color: white;
+  padding: 16px;
+  position: sticky;
+  top: 0;
+  z-index:1000;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+}
+
+.header-inner{
+  max-width:1100px;
+  margin:0 auto;
+  display:flex; /* flex for header */
+  align-items:center;
+  gap:16px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+  color:inherit;
+}
+
+.brand .logo{
+  width:48px;
+  height:48px;
+  background:rgba(255,255,255,0.15);
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+}
+
+/* Navigation: use flex, and at least three CSS properties (display, gap, align-items, flex-wrap) */
+.main-nav{
+  margin-left:auto;
+}
+.main-nav ul{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex; /* flex */
+  gap:12px;     /* spacing */
+  align-items:center;
+  flex-wrap:wrap; /* responsive */
+}
+.main-nav a{
+  color: white;
+  text-decoration:none;
+  padding:8px 12px;
+  border-radius:8px;
+  font-weight:600;
+  transition: background 180ms, transform 180ms;
+}
+
+/* hover for nav items */
+.main-nav a:hover,
+.main-nav a:focus{
+  background: rgba(255,255,255,0.12);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+/* Page container */
+.container{
+  max-width:1100px;
+  margin:24px auto;
+  padding:0 16px;
+}
+
+/* Card style for sections */
+.card{
+  background:var(--card);
+  border-radius:12px;
+  padding:18px;
+  box-shadow: 0 6px 18px rgba(28,40,50,0.06);
+  margin-bottom:18px;
+}
+
+/* Grid gallery: apply grid to a parent element */
+.gallery{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* at least 2 columns on wider screens */
+  gap:16px;
+  align-items:start;
+}
+
+/* Each gallery item */
+.gallery-item{
+  background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(240,248,250,0.6));
+  padding:10px; /* box model padding */
+  border-radius:14px;
+  border: 1px solid rgba(10,30,40,0.06);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  align-items:center;
+}
+
+/* Images: use box model — border, padding (through container), border-radius */
+.gallery-item img,
+.figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:6px solid white; /* border */
+  border-radius:10px;    /* radius */
+  box-shadow: 0 8px 22px rgba(10,30,40,0.08);
+  transition: transform 300ms ease, box-shadow 300ms ease;
+}
+
+/* hover: make it interesting */
+.gallery-item img:hover,
+.figure img:hover{
+  transform: translateY(-6px) scale(1.03); /* hover effect */
+  box-shadow: 0 18px 40px rgba(10,30,40,0.12);
+}
+
+/* nth-child styling: vary border-radius for alternating items */
+.gallery-item:nth-child(odd) img{ border-radius: 18px; }
+.gallery-item:nth-child(even) img{ border-radius: 6px; }
+
+/* A flexible hero section using flex */
+.hero{
+  display:flex;
+  gap:18px;
+  align-items:center;
+  padding:18px;
+  border-radius:12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.5), rgba(255,255,255,0.2));
+}
+
+/* Make hero responsive */
+.hero .hero-text{flex:1;}
+.hero .hero-img{width:220px; max-width:40%;}
+
+/* Responsive tweaks */
+@media (max-width:700px){
+  .header-inner{flex-direction:column; align-items:flex-start; gap:8px;}
+  .hero{flex-direction:column; align-items:flex-start;}
+}
+
+/* Footer */
+.site-footer{
+  text-align:center;
+  padding:14px;
+  color:var(--muted);
+  font-size:0.95rem;
+  margin-top:30px;
+}
+
+/* Focus outlines for accessibility */
+a:focus{outline:3px solid rgba(42,111,151,0.25); outline-offset:3px;}
+button:focus{outline:3px solid rgba(42,111,151,0.25); outline-offset:3px;}
